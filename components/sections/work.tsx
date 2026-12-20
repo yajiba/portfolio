@@ -1,7 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { Heading } from "@/components/ui/heading";
+import { ExternalIcon } from "@/components/ui/external-icon";
 import { featuredProducts, researchProjects, type FeaturedProduct } from "@/content/projects";
 
 function TechnologyTags({ tools }: { tools: string }) {
@@ -11,33 +11,39 @@ function TechnologyTags({ tools }: { tools: string }) {
 function Product({ project }: { project: FeaturedProduct }) {
   return (
     <article className="project-panel grid overflow-hidden rounded-lg border md:grid-cols-2">
-      <div className="grid place-items-center bg-forest p-3 lg:p-6">
+      <div className="grid place-items-center bg-forest p-3">
         <Image src={project.image} alt={project.imageAlt}
-          width={1672} height={941} sizes="(min-width: 1300px) 552px, (min-width: 768px) 45vw, 90vw"
+          width={1672} height={941} sizes="(min-width: 1300px) 576px, (min-width: 768px) 45vw, 90vw"
           className="w-full rounded-md shadow-lg" />
       </div>
-      <div className="p-6 lg:p-10">
+      <div className="p-6 lg:px-8">
         <p className="text-sm font-semibold text-forest-muted">{project.category}</p>
         <h3 className="mt-2 text-3xl font-semibold lg:text-4xl">{project.name}</h3>
-        <p className="my-4 leading-relaxed">{project.summary}</p>
-        <dl className="mb-4 text-sm">
+        <p className="my-3 leading-relaxed">{project.summary}</p>
+        <dl className="mb-3 text-sm">
             {[
               ["Challenge", project.challenge],
               ["Approach", project.approach],
               ["Application", project.application],
             ].map(([label, value]) => (
-              <div key={label} className="grid gap-1 border-t border-forest-muted/35 py-3 sm:grid-cols-[6rem_1fr]">
+              <div key={label} className="grid gap-1 border-t border-forest-muted/35 py-2 sm:grid-cols-[6rem_1fr]">
                 <dt className="font-semibold text-forest-muted">{label}</dt>
                 <dd>{value}</dd>
               </div>
             ))}
         </dl>
         <TechnologyTags tools={project.tools} />
-        {project.caseStudy ? (
-          <Link href={`/projects/${project.slug}`} className="project-link py-3">
-            Read the {project.name} case study →
-          </Link>
-        ) : project.url && <a href={project.url} className="project-link py-2">Explore {project.name} ↗</a>}
+        {project.url && (
+          <div className="mt-3 flex flex-wrap items-center gap-x-6">
+            <a href={project.url} className="project-link mt-0 py-3">Explore {project.name} <ExternalIcon /></a>
+            {project.facebook && (
+              <a href={project.facebook} aria-label={`Facebook for ${project.name}`}
+                className="py-3 text-sm font-medium text-forest-muted hover:text-on-forest hover:underline underline-offset-4">
+                Facebook <ExternalIcon />
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </article>
   );

@@ -25,7 +25,7 @@ export function Intro() {
             </p>
             <Headline lines={profile.headline} />
             <p className="mt-8 max-w-[37rem] text-lg leading-relaxed text-muted lg:text-[1.1875rem]">
-              I’m <strong className="text-ink">Rogene “Jin” Abijay</strong> — {profile.introduction}
+              I’m <strong className="text-ink">Rogene “Jin” Abijay</strong> — {profile.identity}. {profile.introduction}
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <a className="button bg-forest text-on-forest hover:bg-accent active:bg-forest-card" href="#work">Explore my work</a>
@@ -42,7 +42,7 @@ export function Intro() {
         </div>
         <div className="flex flex-wrap justify-between gap-3 border-t border-line py-5 text-sm text-muted">
           <span>Career since {profile.careerStart}</span>
-          <span className="hidden md:block">Industry expertise + Academic leadership</span>
+          <span className="hidden md:block">Web development & university teaching</span>
           <a href="#about" className="font-semibold text-accent">Discover my story ↓</a>
         </div>
       </Container>
@@ -61,9 +61,9 @@ export function Intro() {
       <section id="about" className="py-section">
         <Container>
           <div className="split">
-            <Heading label="About me" accent="impact.">Code with purpose.<br />Lead with</Heading>
+            <Heading label="About me" accent="teach.">What I build<br />and what I</Heading>
             <div className="space-y-5">
-              <p className="text-2xl tracking-tight lg:text-[1.7rem]">I bridge the gap between building software and building the next generation of IT professionals.</p>
+              <p className="text-2xl tracking-tight lg:text-[1.7rem]">In the classroom and in my own projects, I start with a simple question. What would make this task easier for the person doing it?</p>
               {profile.story.map((text) => <p className="leading-relaxed text-muted" key={text}>{text}</p>)}
               <p className="tags"><span>Engineering</span><span>Education</span><span>Product innovation</span></p>
             </div>

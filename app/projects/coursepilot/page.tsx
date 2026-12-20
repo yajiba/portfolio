@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import Story from "@/content/case-studies/coursepilot.mdx";
 import { projects } from "@/content/projects";
-import { profile } from "@/content/profile";
+import { BrandLockup } from "@/components/ui/brand-lockup";
 
 const project = projects.find((item) => item.slug === "coursepilot")!;
 
@@ -18,8 +18,8 @@ export default function CoursePilotPage() {
       <header className="border-b border-line">
         <Container>
           <div className="flex flex-wrap items-center justify-between gap-2 py-3">
-            <Link className="flex items-center gap-2 font-bold" href="/">
-              <Image src="/brand/ja.png" width={48} height={48} alt="" />{profile.name}
+            <Link href="/">
+              <BrandLockup />
             </Link>
             <Link href="/#work" className="py-3 text-sm font-semibold text-accent">← Selected work</Link>
           </div>

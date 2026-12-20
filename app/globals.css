@@ -64,6 +64,17 @@
 }
 
 @layer components {
+  /* Blend the lockup's ivory background into each surface. */
+  header .brand-logo {
+    filter: brightness(1.12);
+    mix-blend-mode: multiply;
+  }
+
+  footer .brand-logo {
+    filter: brightness(1.12) grayscale(1) invert(1);
+    mix-blend-mode: screen;
+  }
+
   .portrait-backdrop {
     --portrait-area: 70% 30% at 50% 71%;
     background-image: radial-gradient(ellipse var(--portrait-area), var(--color-mat), var(--color-subtle) 68%, transparent);

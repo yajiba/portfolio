@@ -60,10 +60,22 @@ export function Background() {
           <div className="split">
             <div>
               <Heading label="Education & Professional Engagement" accent="stops.">Learning never<br /></Heading>
-              <div className="mt-9 border-y border-line py-6">
-                <h3 className="mb-2 text-2xl font-semibold text-balance">{education.degree}</h3>
-                <p className="text-muted">{education.institution} · {education.location}</p>
-                <p className="mt-1 text-sm font-medium text-accent">{education.year}</p>
+              <div className="mt-9 divide-y divide-line border-y border-line">
+                {education.degrees.map((record) => (
+                  <div key={record.degree} className="py-6">
+                    <h3 className="mb-2 text-2xl font-semibold text-balance">{record.degree}</h3>
+                    <p className="text-muted">
+                      {"url" in record ? (
+                        <a href={record.url} className="underline decoration-line underline-offset-4 hover:text-accent">
+                          {record.institution}
+                        </a>
+                      ) : record.institution} · {record.location}
+                    </p>
+                    <p className="mt-1 text-sm font-medium text-accent">
+                      {"status" in record ? record.status : record.year}
+                    </p>
+                  </div>
+                ))}
               </div>
               <h3 className="mt-6 mb-2 font-semibold">Teaching focus</h3>
               <p className="leading-relaxed text-muted">{new Intl.ListFormat("en-US").format(teaching)}.</p>

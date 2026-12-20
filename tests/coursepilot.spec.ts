@@ -2,7 +2,8 @@ import { expect, test } from "@playwright/test";
 
 test("CoursePilot case study and return navigation", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: /Read the CoursePilot case study/ }).click();
+  await expect(page.locator('#work a[href="/projects/coursepilot"]')).toHaveCount(0);
+  await page.goto("/projects/coursepilot");
   await expect(page).toHaveURL(/\/projects\/coursepilot$/);
   await expect(page).toHaveTitle(/CoursePilot case study/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("CoursePilot");

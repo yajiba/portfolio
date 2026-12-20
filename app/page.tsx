@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { BrandLockup } from "@/components/ui/brand-lockup";
 import { Container } from "@/components/layout/container";
 import { Navigation } from "@/components/layout/navigation";
 import { Intro } from "@/components/sections/intro";
@@ -6,13 +6,13 @@ import { Career } from "@/components/sections/career";
 import { Work } from "@/components/sections/work";
 import { Background } from "@/components/sections/background";
 import { Heading } from "@/components/ui/heading";
+import { ExternalIcon } from "@/components/ui/external-icon";
 import { profile } from "@/content/profile";
 
 function Brand() {
   return (
-    <a href="#top" className="flex items-center gap-2 font-bold">
-      <Image src="/brand/ja.png" width={56} height={56} alt="" className="rounded-sm bg-canvas" />
-      {profile.name}
+    <a href="#top">
+      <BrandLockup />
     </a>
   );
 }
@@ -48,9 +48,11 @@ export default function Home() {
                   ["Email", profile.email, `mailto:${profile.email}`],
                   ["GitHub", "yajiba", profile.github],
                   ["Technology solutions", "APMEX IT Solutions", profile.company],
+                  ["Facebook", "APMEX IT Solutions", profile.companyFacebook],
                 ].map(([label, name, url]) => (
                   <a className="block py-4 font-semibold hover:underline hover:underline-offset-4" key={label} href={url}>
-                    <span className="mb-1 block text-sm font-normal text-forest-muted">{label}</span>{name}
+                    <span className="mb-1 block text-sm font-normal text-forest-muted">{label}</span>
+                    {name} {url.startsWith("https://") && <ExternalIcon />}
                   </a>
                 ))}
               </div>

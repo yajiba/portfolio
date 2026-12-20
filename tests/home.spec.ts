@@ -57,7 +57,7 @@ test.describe("navigation and disclosures", () => {
     const panel = page.locator("nav details");
     await toggle.click();
     await expect(toggle).toHaveAccessibleName("Close");
-    await page.locator("figure img").click();
+    await page.locator("figure").getByRole("img", { name: profile.name, exact: true }).click();
     await expect(panel).not.toHaveAttribute("open");
     await toggle.click();
     await page.keyboard.press("Shift+Tab");

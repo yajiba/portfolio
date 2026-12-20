@@ -13,16 +13,17 @@ export const profile = {
   name: "Jin Abijay",
   fullName: "Rogene Arocha Abijay",
   location: "Davao Oriental, Philippines",
-  roles: ["Software developer", "University IT educator", "IT Program Head", "Product builder"],
+  identity: "Software Developer & Educator",
   headline: ["Building technology.", "Shaping people."],
   careerStart: 2013,
   email: "rogeneabijay@gmail.com",
   github: "https://github.com/yajiba",
   company: "https://apmexitsolutions.com/",
-  introduction: "software developer, university educator, IT Program Head, and builder of digital products that solve real problems.",
+  companyFacebook: "https://www.facebook.com/apmexph",
+  introduction: "I build tools for everyday tasks and teach students how to make software of their own.",
   story: [
     "I started in web development in 2013, building websites and connecting online stores to payment and marketing systems. Much of that work came down to understanding what happened between one person’s task and the next.",
-    "Today I teach IT at Davao Oriental State University’s Banaybanay Campus and serve as IT Program Head. With APMEX IT Solutions, I build products around everyday coordination problems, from sharing faculty across campuses to rotating players on a pickleball court.",
+    "Today I teach IT at Davao Oriental State University’s Banaybanay Campus. At APMEX IT Solutions, I build tools that help people schedule classes across campuses and organize player rotations on a pickleball court.",
   ],
   expertise: [
     ["Software engineering", "Full-stack applications, custom CMS solutions and REST API integrations.", ["PHP", "Laravel", "CodeIgniter", "Next.js", "React", "WordPress"]],
@@ -31,10 +32,21 @@ export const profile = {
     ["Applied AI & human-centered design", "Local model experimentation, computer vision, usability evaluation and automation.", ["Ollama", "Python", "InsightFace", "HCI"]],
   ],
   education: {
-    degree: "Bachelor of Science in Information Technology",
-    institution: "East West Colleges",
-    location: "Banaybanay, Davao Oriental",
-    year: "2012–2013",
+    degrees: [
+      {
+        degree: "Master in Information Technology (MIT)",
+        institution: "University of the Immaculate Conception",
+        url: "https://www.uic.edu.ph/",
+        location: "Davao City, Philippines",
+        status: "In Progress",
+      },
+      {
+        degree: "Bachelor of Science in Information Technology",
+        institution: "East West Colleges",
+        location: "Banaybanay, Davao Oriental",
+        year: "2012–2013",
+      },
+    ],
     // Retained for the CV only.
     awards: [
       ["Web Developer of the Year", ""],

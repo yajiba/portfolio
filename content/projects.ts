@@ -9,17 +9,16 @@ type Project = {
 };
 
 export type FeaturedProduct = Project & {
-  caseStudy?: boolean;
   challenge: string;
   approach: string;
   application: string;
   url?: `https://${string}`;
+  facebook?: `https://${string}`;
 };
 
 export const featuredProducts = [
   {
     slug: "coursepilot",
-    caseStudy: true,
     category: "Education technology · Academic operations",
     image: "/projects/coursepilot-promo.png",
     imageAlt: "CoursePilot promotional graphic showing the course scheduling interface and tools for attendance and reporting.",
@@ -30,6 +29,7 @@ export const featuredProducts = [
     name: "CoursePilot",
     summary: "Academic scheduling and faculty workload management with AI-assisted planning.",
     url: "https://cp.apmexitsolutions.com/",
+    facebook: "https://www.facebook.com/coursepilotph",
   },
   {
     slug: "matchpoint",
@@ -43,6 +43,7 @@ export const featuredProducts = [
     name: "APMEX MatchPoint",
     summary: "Pickleball open play with queue management, partner rotation and live scoring.",
     url: "https://mp.apmexitsolutions.com/",
+    facebook: "https://www.facebook.com/profile.php?id=61597732794507",
   },
   {
     slug: "sentrix",
