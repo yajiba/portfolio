@@ -61,11 +61,11 @@ export function Intro() {
       <section id="about" className="py-section">
         <Container>
           <div className="split">
-            <Heading label="About me" accent="teach.">What I build<br />and what I</Heading>
+            <Heading label="About me" accent="experience.">Code with purpose.<br />Teach with</Heading>
             <div className="space-y-5">
-              <p className="text-2xl tracking-tight lg:text-[1.7rem]">In the classroom and in my own projects, I start with a simple question. What would make this task easier for the person doing it?</p>
+              <p className="text-2xl tracking-tight lg:text-[1.7rem]">{profile.belief}</p>
               {profile.story.map((text) => <p className="leading-relaxed text-muted" key={text}>{text}</p>)}
-              <p className="tags"><span>Engineering</span><span>Education</span><span>Product innovation</span></p>
+              <p className="tags"><span>Software Engineering</span><span>Education</span><span>Applied Innovation</span></p>
             </div>
           </div>
         </Container>

@@ -21,9 +21,10 @@ export const profile = {
   company: "https://apmexitsolutions.com/",
   companyFacebook: "https://www.facebook.com/apmexph",
   introduction: "I build tools for everyday tasks and teach students how to make software of their own.",
+  belief: "I believe technology is most valuable when it makes everyday work simpler, and education is most meaningful when it connects knowledge with practice.",
   story: [
-    "I started in web development in 2013, building websites and connecting online stores to payment and marketing systems. Much of that work came down to understanding what happened between one person’s task and the next.",
-    "Today I teach IT at Davao Oriental State University’s Banaybanay Campus. At APMEX IT Solutions, I build tools that help people schedule classes across campuses and organize player rotations on a pickleball court.",
+    "My journey in software development began in 2013, working across web applications, e-commerce, system integrations, and business solutions. These experiences shaped how I approach problems, build software, and understand the people who use it.",
+    "Today, I teach Information Technology at Davao Oriental State University while continuing to develop practical digital solutions through APMEX IT Solutions. I bring industry experience into the classroom and carry a mindset of continuous learning into every project.",
   ],
   expertise: [
     ["Software engineering", "Full-stack applications, custom CMS solutions and REST API integrations.", ["PHP", "Laravel", "CodeIgniter", "Next.js", "React", "WordPress"]],
