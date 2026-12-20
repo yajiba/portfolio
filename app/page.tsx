@@ -32,8 +32,8 @@ export default function Home() {
       </header>
       <main id="main">
         <Intro />
-        <Career />
         <Work />
+        <Career />
         <Background />
         <section id="contact" className="dark-band py-section">
           <Container>

@@ -3,7 +3,7 @@ import { Heading } from "@/components/ui/heading";
 import { profile, type TrainingActivity } from "@/content/profile";
 
 const trainingMonth = new Intl.DateTimeFormat("en-US", {
-  month: "short", year: "numeric", timeZone: "UTC",
+  month: "long", year: "numeric", timeZone: "UTC",
 });
 const fullDate = new Intl.DateTimeFormat("en-US", {
   month: "long", day: "numeric", year: "numeric", timeZone: "UTC",
@@ -11,17 +11,16 @@ const fullDate = new Intl.DateTimeFormat("en-US", {
 
 function TrainingList({ activities }: { activities: readonly TrainingActivity[] }) {
   return (
-    <ul className="divide-y divide-line border-y border-line">
+    <ul className="grid gap-x-12 md:grid-cols-2">
       {activities.map(({ title, shortTitle, date, endDate, organizer, delivery, hours }) => (
-        <li key={title} className="py-4">
+        <li key={title} className="border-b border-line py-4">
           <p className="font-semibold" title={title}>{shortTitle ?? title}</p>
-          {(organizer || delivery) && (
-            <p className="mt-1 text-sm text-muted">{[organizer, delivery].filter(Boolean).join(" · ")}</p>
-          )}
           <p className="mt-1 text-sm text-muted tabular-nums">
+            {organizer && `${organizer} · `}
             {endDate
               ? fullDate.formatRange(new Date(date), new Date(endDate))
               : <time dateTime={date}>{trainingMonth.format(new Date(date))}</time>}
+            {delivery && ` · ${delivery}`}
             {hours !== null && ` · ${hours} hours`}
           </p>
         </li>
@@ -34,6 +33,7 @@ export function Background() {
   const { education, teaching, expertise, engagements } = profile;
   const activities = education.development;
   const totalHours = activities.reduce((sum, activity) => sum + (activity.hours ?? 0), 0);
+  const unspecified = activities.filter((activity) => activity.hours === null).length;
   const remaining = activities.filter((activity) => !activity.featured);
   return (
     <>
@@ -59,7 +59,7 @@ export function Background() {
         <Container>
           <div className="split">
             <div>
-              <Heading label="Education & Professional Development" accent="stops.">Learning never<br /></Heading>
+              <Heading label="Education & Professional Engagement" accent="stops.">Learning never<br /></Heading>
               <div className="mt-9 border-y border-line py-6">
                 <h3 className="mb-2 text-2xl font-semibold text-balance">{education.degree}</h3>
                 <p className="text-muted">{education.institution} · {education.location}</p>
@@ -67,41 +67,37 @@ export function Background() {
               </div>
               <h3 className="mt-6 mb-2 font-semibold">Teaching focus</h3>
               <p className="leading-relaxed text-muted">{new Intl.ListFormat("en-US").format(teaching)}.</p>
-              <h3 className="mt-6 mb-2 font-semibold">Academic leadership</h3>
-              <p className="leading-relaxed text-muted">{education.leadership}</p>
             </div>
-            <div>
-              <h3 className="text-2xl font-semibold">Professional development</h3>
-              <p className="mt-2 mb-5 text-muted">
-                {activities.length} activities · <strong className="text-accent">{totalHours} documented training hours</strong>
-              </p>
-              <TrainingList activities={activities.filter((activity) => activity.featured)} />
-              {remaining.length > 0 && (
-                <details className="group">
-                  <summary className="disclosure text-accent hover:underline hover:underline-offset-4">
-                    <span className="group-open:hidden">View all training activities ({activities.length})</span>
-                    <span className="hidden group-open:inline">Show fewer training activities</span>
-                  </summary>
-                  <TrainingList activities={remaining} />
-                </details>
-              )}
-            </div>
-          </div>
-          <section aria-labelledby="engagements" className="mt-10 border-t border-line pt-8">
-            <h3 id="engagements" className="mb-5 text-2xl font-semibold">Professional engagements</h3>
-            <div className="split divide-y divide-line md:divide-y-0">
+            <section aria-labelledby="engagements">
+              <h3 id="engagements" className="mb-5 text-2xl font-semibold">Professional Engagements</h3>
               {engagements.map((item) => (
-                <article key={item.title} className="not-first:pt-6 md:not-first:pt-0">
-                  <p className="text-sm text-muted">
+                <article key={item.title} className="border-t border-line py-6 last:pb-0">
+                  <h4 className="text-xl font-semibold tracking-tight text-balance">{item.title}</h4>
+                  <p className="mt-2 text-sm text-muted">
                     <span className="font-semibold text-accent">{item.type}</span> ·{" "}
                     <time dateTime={item.date}>{fullDate.format(new Date(item.date))}</time>
                   </p>
-                  <h4 className="mt-2 text-xl font-semibold tracking-tight">{item.title}</h4>
-                  <p className="mt-1 text-sm text-muted">{"organization" in item ? item.organization : item.focus}</p>
                   <p className="mt-3 leading-relaxed text-muted">{item.description}</p>
                 </article>
               ))}
-            </div>
+            </section>
+          </div>
+          <section aria-labelledby="development" className="mt-10 border-t border-line pt-8">
+            <h3 id="development" className="mb-1 font-semibold">Professional Development</h3>
+            <TrainingList activities={activities.filter((activity) => activity.featured)} />
+            {remaining.length > 0 && (
+              <details className="group">
+                <summary className="disclosure mt-2 text-accent hover:underline hover:underline-offset-4">
+                  <span className="group-open:hidden">View all {activities.length} training activities</span>
+                  <span className="hidden group-open:inline">Show fewer training activities</span>
+                </summary>
+                <TrainingList activities={remaining} />
+                <p className="mt-5 text-sm leading-relaxed text-muted">
+                  {activities.length} documented activities · {totalHours} documented training hours
+                  {unspecified > 0 && ` · ${unspecified} ${unspecified === 1 ? "activity" : "activities"} without specified hours`}
+                </p>
+              </details>
+            )}
           </section>
         </Container>
       </section>

@@ -36,7 +36,7 @@ export function Career() {
             </div>
           </article>
         ))}
-        <details open className="mt-7 rounded-md border border-line bg-canvas">
+        <details className="mt-7 rounded-md border border-line bg-canvas">
           <summary className="disclosure p-5 text-xl sm:p-6">
             <span>Early career &amp; foundations<small className="mt-1 block text-sm font-normal text-muted">2012–2017 · Six roles, including internship</small></span>
           </summary>

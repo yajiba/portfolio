@@ -35,7 +35,6 @@ export const profile = {
     institution: "East West Colleges",
     location: "Banaybanay, Davao Oriental",
     year: "2012–2013",
-    leadership: "Connecting industry experience with IT education, academic program leadership, and practical software development.",
     // Retained for the CV only.
     awards: [
       ["Web Developer of the Year", ""],
@@ -56,7 +55,6 @@ export const profile = {
       },
       {
         title: "Project CLICK Digital Literacy Training",
-        shortTitle: "Project CLICK Digital Literacy",
         date: "2024-12", hours: 32, featured: true,
       },
       {
@@ -65,18 +63,18 @@ export const profile = {
       },
       {
         title: "CHED RankEd — Quality Assurance & Lifelong Learning",
-        shortTitle: "CHED RankEd — Quality Assurance",
+        shortTitle: "CHED RankEd: Quality Assurance & Lifelong Learning",
         date: "2024-11", hours: 8, featured: true,
       },
       {
-        title: "International Biodiversity Conference (SMARTER)",
-        shortTitle: "SMARTER Biodiversity Conference",
+        title: "3rd International Biodiversity Conference (SMARTER)",
+        shortTitle: "3rd SMARTER Biodiversity Conference",
         date: "2024-10", hours: 8, featured: false,
       },
       {
         title: "Cybersecurity Awareness & Data Privacy Orientation",
         shortTitle: "Cybersecurity Awareness & Data Privacy",
-        date: "2024-10", hours: 8, featured: true,
+        date: "2024-10", hours: 8, featured: false,
       },
       {
         title: "Banaybanay Extension Program (BILS)",
@@ -84,7 +82,6 @@ export const profile = {
       },
       {
         title: "Google DevFest 2023",
-        shortTitle: "Google DevFest (2023)",
         date: "2023-11", hours: 8, featured: false,
       },
       {
@@ -99,14 +96,12 @@ export const profile = {
       title: "SIPTVETS Innovation Center",
       date: "2024-05-03",
       type: "Industry Consultation",
-      focus: "Fish Culture and Fish Processing with Smart Facility",
-      description: "Contributed insights to an industry consultation focused on smart facilities and technological innovation in fisheries.",
+      description: "Contributed insights to an industry consultation focused on fish culture, fish processing, and smart facility innovation.",
     },
     {
-      title: "Municipal Website Development",
-      organization: "Municipality of San Isidro, Davao Oriental",
+      title: "Municipality of San Isidro, Davao Oriental",
       date: "2023-07-27",
-      type: "Project Consultancy",
+      type: "Government Consultancy",
       description: "Successfully completed a short-term consultancy engagement and municipal website development project.",
     },
   ],

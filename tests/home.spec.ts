@@ -11,6 +11,9 @@ for (const width of [360, 768, 1440]) {
     await expect(heading.locator("em")).toHaveCSS("color", "rgb(66, 101, 59)");
     await expect(page.locator("#experience article")).toHaveCount(11);
     const career = page.locator("#experience");
+    await expect(page.locator("#about + #work + #experience + #expertise + #education + #contact")).toHaveCount(1);
+    await expect(career.locator("details")).not.toHaveAttribute("open");
+    await career.locator("summary").click();
     const earlyRoles = career.locator("details article");
     await expect(earlyRoles).toHaveCount(6);
     const columns = await earlyRoles.evaluateAll((roles) =>
@@ -80,22 +83,26 @@ test.describe("navigation and disclosures", () => {
     await menu.click();
     await page.getByRole("link", { name: "Experience", exact: true }).click();
     await expect(page).toHaveURL(/#experience$/);
+    await expect(page.locator('nav a[href="#experience"][aria-current="location"]')).toHaveCount(2);
     await expect(page.locator("nav details")).not.toHaveAttribute("open");
+    await expect(page.getByText("SyntaxLab")).toBeHidden();
     await page.locator("#experience summary").press("Enter");
+    await expect(page.getByText("SyntaxLab")).toBeVisible();
+    await page.locator("#experience summary").press("Space");
     await expect(page.getByText("SyntaxLab")).toBeHidden();
     const education = page.locator("#education");
     const training = education.locator("li:visible");
-    await expect(training).toHaveCount(5);
+    await expect(training).toHaveCount(4);
     await expect(training.first()).toContainText("Introduction to Data Science with R Training");
     await expect(training.first()).not.toContainText("hours");
-    await expect(education).toContainText("9 activities · 96 documented training hours");
+    await expect(education).toContainText("9 documented activities · 96 documented training hours");
     await expect(education.locator("article")).toHaveCount(2);
     await education.locator("summary").press("Enter");
     await expect(training).toHaveCount(9);
     await expect(training.filter({ hasText: "CHED RankEd" })).toHaveCount(1);
-    await expect(page.getByText("Google DevFest (2023)")).toBeVisible();
+    await expect(page.getByText("Google DevFest 2023")).toBeVisible();
     await education.locator("summary").press("Space");
-    await expect(training).toHaveCount(5);
+    await expect(training).toHaveCount(4);
     for (const link of await page.locator('a[href^="#"]').all()) {
       await expect(page.locator((await link.getAttribute("href"))!)).toHaveCount(1);
     }

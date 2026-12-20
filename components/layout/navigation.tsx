@@ -1,14 +1,22 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const items = [
-  ["About", "about"], ["Experience", "experience"], ["Selected work", "work"],
+  ["About", "about"], ["Selected work", "work"], ["Experience", "experience"],
   ["Expertise", "expertise"], ["Contact", "contact"],
 ];
 
 export function Navigation() {
   const menu = useRef<HTMLDetailsElement>(null);
+  const [active, setActive] = useState("");
+
+  useEffect(() => {
+    const syncHash = () => setActive(window.location.hash.slice(1));
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, []);
 
   useEffect(() => {
     const disclosure = menu.current;
@@ -33,7 +41,8 @@ export function Navigation() {
     <nav aria-label="Main" className="text-sm font-semibold text-muted">
       <div className="hidden gap-7 lg:flex">
         {items.map(([label, id]) => (
-          <a key={id} href={`#${id}`} className="py-3 hover:text-accent">{label}</a>
+          <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined}
+            className="py-3 hover:text-accent aria-[current=location]:text-accent aria-[current=location]:underline underline-offset-4">{label}</a>
         ))}
       </div>
       <details className="group lg:hidden" ref={menu} onKeyDown={(event) => {
@@ -53,8 +62,9 @@ export function Navigation() {
         <div className="absolute inset-x-0 top-full z-10 max-h-[calc(100dvh-100%)] divide-y divide-line overflow-y-auto overscroll-contain border-y border-line bg-canvas px-gutter py-2 shadow-lg shadow-forest/10">
           {items.map(([label, id]) => (
             <a key={id} href={`#${id}`}
+              aria-current={active === id ? "location" : undefined}
               onClick={() => { if (menu.current) menu.current.open = false; }}
-              className="flex min-h-14 items-center justify-between px-1 text-lg font-medium text-ink hover:text-accent focus-visible:-outline-offset-2 active:bg-subtle">
+              className="flex min-h-14 items-center justify-between px-1 text-lg font-medium text-ink hover:text-accent aria-[current=location]:text-accent aria-[current=location]:underline underline-offset-4 focus-visible:-outline-offset-2 active:bg-subtle">
               {label}
               <span aria-hidden="true" className="text-accent">↓</span>
             </a>
